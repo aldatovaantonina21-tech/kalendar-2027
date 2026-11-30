@@ -1,0 +1,383 @@
+<title>Календарь первого лица</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="22 дня до 2027 года с Лерой Левано. Каждый день — одна мысль и одно действие на две минуты.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Bad+Script&family=Manrope:wght@400;500;600&display=swap">
+<style>
+/* Layout: редакционный «праздничный люкс» — чёрно-белые фото, снег, тёмно-зелёные полосы-кулисы, кремовая бумага, сургуч и золото */
+:root{
+  --ink:#0d0c0b; --ink2:#151311; --cream:#F1EBE1; --paper:#F8F3EA; --tan:#DDCBB7;
+  --green:#123a2d; --green2:#0c2a20; --gold:#D9B26A; --gold2:#b78f45; --wine:#6B1219; --wine2:#8c1c25;
+  --text:#1a1512; --mute:#7d7166; --light:#EEE7DB;
+  --serif:"Cormorant Infant","Cormorant Garamond",Georgia,serif;
+  --hand:"Bad Script","Segoe Script",cursive;
+  --sans:Manrope,"Segoe UI",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--light);font:400 17px/1.55 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+.in{max-width:1120px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--serif);font-weight:300;margin:0;line-height:1;text-wrap:balance;text-transform:uppercase;letter-spacing:.02em}
+.script{font-family:var(--hand);text-transform:none;letter-spacing:0;color:var(--gold);display:block;font-size:.42em;margin-top:.15em;transform:rotate(-3deg)}
+p{margin:0}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+
+/* ---------- hero */
+.hero{position:relative;background:#0a0908;overflow:hidden}
+.trip{display:grid;grid-template-columns:1fr 1.25fr 1fr;height:min(74vh,620px);min-height:440px}
+.trip figure{margin:0;position:relative;overflow:hidden}
+.trip img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08)}
+.trip figure:nth-child(2) img{object-position:50% 20%}
+.trip figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,.15),rgba(10,9,8,.0) 40%,rgba(10,9,8,.85))}
+.trip figure::after{background:linear-gradient(180deg,rgba(10,9,8,.1),rgba(10,9,8,0) 50%,rgba(10,9,8,1))}
+.hero .cap{position:relative;margin-top:-70px;padding-bottom:64px;z-index:2;text-align:center}
+.hero .kick{font:500 13px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--tan)}
+.hero h1{font-size:clamp(46px,8.4vw,118px);color:#fff;margin-top:14px}
+.hero .script{font-size:clamp(26px,3.4vw,44px)}
+.hero .sub{font-size:clamp(18px,2vw,22px);color:var(--light);margin:20px auto 0;max-width:34ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 34px;background:var(--wine);color:#fff;font:500 15px var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(255,255,255,.18);border-radius:2px;cursor:pointer;transition:background .2s}
+.btn:hover,.btn:focus-visible{background:var(--wine2)}
+.btn.ghost{background:transparent;border-color:var(--gold);color:var(--gold)}
+.btn.ghost:hover,.btn.ghost:focus-visible{background:rgba(217,178,106,.12)}
+.hero .btn{margin-top:28px}
+
+/* ---------- кулисы: тёмно-зелёные полосы */
+.curtain{position:relative;padding-block:90px 110px;background:
+  repeating-linear-gradient(90deg,var(--green) 0 56px,var(--green2) 56px 112px);}
+.curtain::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 40%,transparent 30%,rgba(0,0,0,.45))}
+.tw{position:relative;max-width:640px;margin:0 auto}
+.ticket{position:relative;max-width:640px;margin:0 auto;background:var(--paper);color:var(--text);padding:58px clamp(22px,5vw,56px) 52px;text-align:center;
+  box-shadow:0 30px 70px rgba(0,0,0,.45);
+  -webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.ticket .frame{position:absolute;inset:12px;border:1px solid rgba(107,18,25,.35);pointer-events:none}
+.ticket h2{font-size:clamp(34px,5vw,56px);color:var(--text)}
+.ticket .script{color:var(--wine)}
+.ticket p{font-size:19px;color:#3a302a;margin-top:18px}
+.rules{display:grid;gap:12px;text-align:left;margin:28px auto 0;max-width:460px}
+.rules div{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:baseline;font-size:19px;color:#2b231e}
+.rules b{font:500 15px var(--sans);letter-spacing:.1em;color:var(--wine)}
+.seal{position:absolute;left:50%;bottom:-46px;transform:translateX(-50%);width:92px;height:92px;border-radius:50%;z-index:3;
+  background:radial-gradient(circle at 35% 30%,#a32a33,#6B1219 55%,#4a0b10);box-shadow:0 8px 20px rgba(0,0,0,.5),inset 0 -6px 12px rgba(0,0,0,.35),inset 0 6px 10px rgba(255,255,255,.12);display:grid;place-items:center}
+.seal::before{content:"";position:absolute;inset:9px;border-radius:50%;border:1.5px solid rgba(255,220,200,.25)}
+.seal img{height:40px;filter:brightness(1.1) sepia(.4)}
+
+/* ---------- календарь */
+.cal{background:var(--ink);padding-block:96px 90px;position:relative}
+.sec-h{text-align:center}
+.sec-h h2{font-size:clamp(40px,6.4vw,84px);color:#fff}
+.sec-h p{color:var(--tan);margin:18px auto 0;max-width:46ch;font-size:19px}
+.progress{display:flex;align-items:center;gap:14px;justify-content:center;margin:28px auto 0;font:500 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--tan)}
+.bar{width:min(320px,60vw);height:2px;background:rgba(221,203,183,.2)}
+.bar span{display:block;height:2px;background:var(--gold);width:0;transition:width .5s}
+.month{display:flex;align-items:center;gap:18px;margin:50px 0 22px;font:500 13px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--tan)}
+.month::after{content:"";flex:1;height:1px;background:rgba(221,203,183,.25)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.wd{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);text-align:center;padding-bottom:4px}
+.day{position:relative;aspect-ratio:1;border:1px solid rgba(221,203,183,.28);border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--light);cursor:pointer;font:300 clamp(24px,3.6vw,44px)/1 var(--serif);transition:transform .2s,border-color .2s,background .2s;padding:0}
+.day:hover:not(:disabled),.day:focus-visible{border-color:var(--gold);transform:translateY(-3px)}
+.day small{position:absolute;bottom:14%;font:500 9px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.day.test{border-color:rgba(217,178,106,.6)}
+.day.today{background:var(--wine);border-color:var(--wine);color:#fff}
+.day.done{background:rgba(217,178,106,.14);border-color:var(--gold)}
+.day.done::after{content:"✓";position:absolute;top:8%;right:14%;font:600 13px var(--sans);color:var(--gold)}
+.day:disabled{cursor:not-allowed;opacity:.38}
+.day.empty{border:0;cursor:default;opacity:1;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin-top:30px;font:500 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px;border:1px solid var(--gold)}
+.legend .t{background:var(--wine);border-color:var(--wine)}
+.legend .d{background:rgba(217,178,106,.3)}
+
+/* ---------- окно (модал) */
+dialog{border:0;padding:0;background:transparent;max-width:min(620px,calc(100vw - 24px));width:100%;color:var(--text)}
+dialog::backdrop{background:rgba(6,6,5,.78);backdrop-filter:blur(4px)}
+.win input[type=radio]{accent-color:var(--wine);color-scheme:light}
+.win{color-scheme:light;background:var(--paper);position:relative;padding:44px clamp(20px,5vw,48px) 34px;max-height:88vh;overflow:auto}
+.win .frame{position:absolute;inset:10px;border:1px solid rgba(107,18,25,.3);pointer-events:none}
+.win .no{font:500 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--wine)}
+.win h3{font-size:clamp(30px,5vw,44px);color:var(--text);margin-top:10px}
+.win .thought{font-size:21px;line-height:1.5;color:#2c241f;margin-top:20px}
+.win .src{font:italic 400 15px var(--serif);color:var(--mute);margin-top:8px}
+.task{margin-top:24px;background:#efe5d6;border-left:2px solid var(--gold2);padding:16px 18px}
+.task b{display:block;font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--wine);margin-bottom:6px}
+.task p{font-size:19px;color:#2c241f}
+.win textarea{width:100%;margin-top:12px;min-height:84px;border:1px solid #d6c7b2;background:#fffaf3;font:400 17px var(--serif);padding:10px 12px;color:var(--text);resize:vertical}
+.win .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.win .acts .btn{min-height:46px;padding:0 22px;font-size:13px}
+.win .acts .btn.ghost{color:var(--wine);border-color:var(--wine)}
+.win .close{position:absolute;top:14px;right:16px;width:38px;height:38px;border:0;background:transparent;font:300 30px var(--serif);color:var(--text);cursor:pointer;z-index:2}
+.win .cta{margin-top:26px;padding-top:18px;border-top:1px solid #e2d5c1;font-size:17px;color:#4a3f37}
+.win .cta a{color:var(--wine)}
+.q{margin-top:20px}
+.q p{font-size:19px;color:#2c241f;margin-bottom:8px}
+.q label{display:flex;gap:10px;align-items:baseline;padding:8px 10px;border:1px solid #e2d5c1;margin-top:6px;cursor:pointer;font-size:18px;color:#2c241f;background:#fffaf3}
+.q label:has(input:checked){border-color:var(--wine);background:#f6e9e2}
+.res{margin-top:20px;padding:18px;background:var(--ink);color:var(--light)}
+.res h4{font:300 28px/1.05 var(--serif);text-transform:uppercase;margin:0;color:#fff}
+.res p{margin-top:8px;font-size:18px;color:var(--tan)}
+
+/* ---------- о Лере */
+.about{background:var(--cream);color:var(--text);padding-block:100px;position:relative}
+.about .row{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.about figure{margin:0;position:relative;max-width:440px}
+.about figure img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.about figure::after{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid var(--gold2);z-index:-1}
+.about h2{font-size:clamp(40px,5.6vw,70px);color:var(--text)}
+.about .script{color:var(--wine)}
+.about p{font-size:20px;color:#3a302a;margin-top:18px;max-width:52ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.facts div{border-top:1px solid var(--gold2);padding-top:12px}
+.facts b{display:block;font:300 44px/1 var(--serif);color:var(--wine)}
+.facts span{font:500 12px var(--sans);letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+
+/* ---------- финал */
+.final{background:var(--ink);padding-block:100px 70px;text-align:center}
+.goldcard{max-width:620px;margin:0 auto;padding:54px clamp(20px,5vw,50px);background:linear-gradient(135deg,#e9cf8f,#c99d4e 45%,#e6c77f 70%,#b88b3f);color:#2a1d0e;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.goldcard::before{content:"";position:absolute;inset:12px;border:1px solid rgba(42,29,14,.35)}
+.goldcard h2{font-size:clamp(36px,5.4vw,62px);color:#2a1d0e}
+.goldcard .script{color:#5b0f15}
+.goldcard p{font-size:20px;margin-top:16px;color:#3b2a14}
+.goldcard .btn{margin-top:26px}
+.links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+footer{background:#080707;color:var(--mute);font:400 13px var(--sans);padding-block:28px;text-align:center}
+footer img{height:30px;margin:0 auto 10px}
+
+@media (max-width:760px){
+  .trip{grid-template-columns:1fr;height:auto;min-height:0}
+  .trip figure:not(:nth-child(2)){display:none}
+  .trip figure:nth-child(2){aspect-ratio:3/4}
+  .about .row{grid-template-columns:1fr}
+  .about figure{max-width:320px}
+  .grid{gap:7px}
+  .day small{display:none}
+  .facts b{font-size:34px}
+}
+@media (max-width:420px){ .wd{font-size:9px;letter-spacing:.08em} }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} #snow{display:none} .day{transition:none}}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+</style>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="trip">
+    <figure><img src="img/bw80.jpg" alt=""></figure>
+    <figure><img src="img/bw146.jpg" alt="Лера Левано"></figure>
+    <figure><img src="img/bw84.jpg" alt=""></figure>
+  </div>
+  <div class="cap in">
+    <div class="kick">10 — 31 декабря · Лера Левано</div>
+    <h1>Календарь<br>первого лица<span class="script">22 дня до 2027 года</span></h1>
+    <p class="sub">Каждый день — одна мысль и одно действие на две минуты. Чтобы войти в новый год не уставшим, а в ресурсе.</p>
+    <a class="btn" href="#cal">Открыть календарь</a>
+  </div>
+</header>
+
+<section class="curtain" aria-labelledby="how">
+  <div class="in"><div class="tw">
+    <div class="ticket">
+      <div class="frame"></div>
+      <h2 id="how">Как это<br>устроено<span class="script">тихо и по делу</span></h2>
+      <p>Декабрь у первых лиц самый тяжёлый месяц: закрыть год, рассчитаться, решить, с чем входить в январь. Этот календарь не про мишуру. Он про то, чтобы сохранить силы и войти в 2027 год с ясной головой.</p>
+      <div class="rules">
+        <div><b>01</b><span>С 10 по 31 декабря каждый день открывается одно окно.</span></div>
+        <div><b>02</b><span>В окне — мысль из моей практики и одно действие на две минуты.</span></div>
+        <div><b>03</b><span>По воскресеньям — контрольная точка: короткий тест о вашем ресурсе.</span></div>
+        <div><b>04</b><span>Отмечайте сделанное. Пропустили день — окно останется открытым.</span></div>
+      </div>
+    </div>
+    <div class="seal" aria-hidden="true"><img src="img/logo.png" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<section class="cal" id="cal" aria-labelledby="calh">
+  <div class="in">
+    <div class="sec-h">
+      <h2 id="calh">Декабрь<span class="script">окно открывается в свой день</span></h2>
+      <p id="status">Первое окно откроется 10 декабря.</p>
+      <div class="progress"><span id="cnt">0 из 22</span><div class="bar"><span id="bar"></span></div></div>
+    </div>
+    <div class="month">Декабрь 2026</div>
+    <div class="grid" id="grid">
+      <div class="wd">пн</div><div class="wd">вт</div><div class="wd">ср</div><div class="wd">чт</div><div class="wd">пт</div><div class="wd">сб</div><div class="wd">вс</div>
+    </div>
+    <div class="legend"><span><i class="t"></i>сегодня</span><span><i></i>тест-контрольная точка</span><span><i class="d"></i>сделано</span></div>
+  </div>
+</section>
+
+<section class="about" aria-labelledby="ab">
+  <div class="in row">
+    <figure><img src="img/bw94.jpg" alt="Лера Левано за работой"></figure>
+    <div>
+      <h2 id="ab">Лера<br>Левано<span class="script">энергостратег, член вашей команды</span></h2>
+      <p>20 лет на госслужбе и в судебной системе. Больше 14 лет практики. Работаю с собственниками, руководителями и людьми в погонах: с их состоянием, ресурсом и временем.</p>
+      <p>Работаю удалённо, без созвонов и вашего участия. Беру не больше пяти человек одновременно. Тайна — моя профессия.</p>
+      <div class="facts">
+        <div><b>20</b><span>лет в госсистеме</span></div>
+        <div><b>14+</b><span>лет практики</span></div>
+        <div><b>5</b><span>человек одновременно</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="fin">
+  <div class="in">
+    <div class="goldcard">
+      <h2 id="fin">Энергоаудит<br>перед январём<span class="script">с чего начинается моя работа</span></h2>
+      <p>Свежее фото в полный рост — и я отвечу голосом: что вижу и что с этим можно сделать. Без созвонов. Всё, что вы пишете, остаётся между нами.</p>
+      <a class="btn" href="https://ig.me/m/lera_levano" target="_blank" rel="noopener">Написать Лере лично</a>
+    </div>
+    <div class="links">
+      <a class="btn ghost" href="https://t.me/leralevano" target="_blank" rel="noopener">Канал «Энергия для Лидеров»</a>
+      <a class="btn ghost" href="https://www.instagram.com/lera_levano/" target="_blank" rel="noopener">Instagram @lera_levano</a>
+    </div>
+  </div>
+</section>
+
+<footer><img src="img/logo.png" alt="Знак Леры Левано">Лера Левано · Календарь первого лица · 2026</footer>
+
+<dialog id="dlg" aria-labelledby="wt"><div class="win" id="win"></div></dialog>
+
+<script>
+(function(){
+// ---------------------------------------------------------- окна (тексты — по постам канала Леры, на согласование)
+const W = {
+ 10:{t:'Лотерейный билет',th:'Отсутствие плана в бизнесе — это лотерейный билет. У меня есть цели, программа действий и система, которой я не пренебрегаю. Без неё год проходит, а ты не понимаешь, куда.',task:'Запишите одну цель на 2027 год, ради которой вы готовы поменять своё расписание.'},
+ 11:{t:'Главный ресурс',th:'Главный ресурс человека высокого уровня — время. Вопрос уже не в том, сколько действий вы можете совершить, а в том, куда направить внимание и силы, чтобы прийти к результату точнее и быстрее.',task:'Вспомните прошлую неделю. Сколько часов ушло на то, что мог сделать кто-то другой?'},
+ 12:{t:'Генеральная уборка',th:'Дома мы убираемся регулярно, потому что в порядке легче дышится. А как часто вы убираетесь в своей жизни? Не в шкафу. Глубже.',task:'Выпишите три дела, которые тянутся с весны. Закройте одно до 15 декабря.'},
+ 13:{test:'zaryad',t:'Контрольная точка I'},
+ 14:{t:'Зуб болит — идём к врачу',th:'Когда болит зуб, мы идём к врачу. А когда результат перестаёт расти, привыкли просто больше пахать: больше часов, больше клиентов, больше рекламы. Работа не равна результату.',task:'Найдите одно место, где вы увеличиваете нагрузку вместо того, чтобы менять стратегию.'},
+ 15:{t:'Кто забирает заряд',th:'Мы как телефон: если заряд на нуле, никакие цели не реализуются. И часто его забирают не задачи, а люди.',task:'Вспомните трёх людей, после разговора с которыми вы чувствуете себя выжатым. Что вы можете сократить в январе?'},
+ 16:{t:'Одни и те же действия',th:'За 14 лет практики я увидела закономерность: одинаковые действия дают разный результат — в зависимости от состояния. Можно делать всё «правильно» и стоять на месте.',task:'Оцените свой ресурс сегодня от 1 до 10. Цели на 2027 год стоит ставить из семёрки, а не из тройки.'},
+ 17:{t:'Маленькие шаги',th:'К большой цели всегда приходят через маленькие шаги. Именно они дают понимание, что процесс движется, а цель становится ближе и реальнее.',task:'Определите первый шаг к цели 2027 года, на который хватит пятнадцати минут. Поставьте его в календарь на 11 января.'},
+ 18:{t:'Один инструмент',th:'Один инструмент — как идти по приборам, на ощупь. Человек — сложная система: энергия, состояние, цели, возможности. Один и тот же запрос может иметь совершенно разные причины.',task:'Отметьте, что у вас уже работает на цель: стратегия, команда, наставник, здоровье, состояние. Чего не хватает?'},
+ 19:{t:'Тайна — тоже ресурс',th:'Приватность — новая роскошь. Не каждую цель нужно показывать до результата. Чем меньше чужих глаз на вашем пути, тем меньше чужого влияния.',task:'Решите, о каком плане на 2027 год вы не будете рассказывать никому, пока он не сбудется.'},
+ 20:{test:'poteri',t:'Контрольная точка II'},
+ 21:{t:'У каждого пути свои периоды',th:'Есть время активного роста, время укрепления позиций и время, когда важно сохранить накопленное. Ошибка — жить весь год в одном режиме.',task:'Какой период у вас сейчас: рост, укрепление или сохранение? И какой нужен в январе?'},
+ 22:{t:'Wi-Fi роутер',th:'Мы как Wi-Fi роутер. Настроены на правильную волну — притягиваем хорошие партнёрства, события и возможности. Насколько мы в ресурсе, такие люди и приходят.',task:'Назовите двух людей, рядом с которыми вы становитесь сильнее. Напишите им сегодня.'},
+ 23:{t:'Делегирование',th:'Делегирование — следующий уровень профессионализма. Сильные люди не делают всё сами: они нарезают задачу и отдают тем, кто сделает лучше.',task:'Выберите одну задачу, которую вы перестанете делать сами с января. Кому вы её отдадите?'},
+ 24:{t:'Амбиции',th:'Амбиции — это не просто мечты. Это внутреннее решение идти к тому, чего хочется, и брать свой результат.',task:'Запишите самую амбициозную цель в вашей жизни — даже если вы ещё не начали к ней идти.'},
+ 25:{t:'Сначала состояние',th:'Сначала состояние — потом благосостояние. В праздники это особенно легко забыть: встречи, поездки, обязательства.',task:'Запланируйте на январские праздники один день, который будет только вашим. Без телефона и чужих задач.'},
+ 26:{t:'Итоги без самокритики',th:'В этом году я реализовала 85% своих целей. И я точно знаю, насколько важно, в каком состоянии ты к ним идёшь.',task:'Выпишите пять вещей, которые у вас получились в 2026 году. Только то, чем вы гордитесь.'},
+ 27:{test:'gotov',t:'Контрольная точка III'},
+ 28:{t:'Сначала смотрю, потом решаем',th:'Моя работа начинается не с инструмента, а с диагностики. Сначала я смотрю, где человек находится и что тормозит. Иногда честный ответ — «вам сейчас ничего не нужно».',task:'Если хотите войти в 2027 год с ясной картиной — пришлите мне свежее фото в полный рост. Я отвечу голосом.',cta:1},
+ 29:{t:'Благодарность',th:'За каждым результатом есть люди, которые были рядом. Конец года — время сказать им об этом.',task:'Поблагодарите одного человека, без которого ваш 2026 год был бы другим. Сегодня, лично.'},
+ 30:{t:'Тишина перед стартом',th:'Перед стартом сильные берут паузу. Не чтобы отдохнуть от целей, а чтобы услышать себя.',task:'Выключите телефон на один час. Побудьте в тишине и запишите первую мысль, которая придёт о 2027 годе.'},
+ 31:{final:1,t:'С чем вы войдёте в 2027',th:'Цели вы уже написали. Осталось главное — состояние, в котором вы к ним пойдёте. Спасибо, что прошли этот декабрь вместе со мной.',task:'Перечитайте свои записи из окон календаря. Выберите одно решение, которое вы принимаете на 2027 год.',cta:1},
+};
+const TESTS = {
+ zaryad:{title:'Ваш заряд на этой неделе',qs:[
+   ['Как вы просыпаетесь последнюю неделю?',['С желанием начать день','Нормально, но без энтузиазма','Тяжело, сразу хочется отдохнуть']],
+   ['Решения даются вам…',['легко и быстро','с сомнениями','с трудом, откладываю']],
+   ['К вечеру у вас остаются силы на семью и себя?',['Да','Иногда','Почти никогда']],
+   ['Сколько дел тянется больше месяца?',['Ни одного','Одно-два','Больше трёх']]],
+  res:[[0,2,'Заряд в норме','Сохраните этот ритм до конца года и не берите лишнего в декабре.'],[3,5,'Заряд на середине','Ресурс есть, но он уходит быстрее, чем восстанавливается. Найдите, куда.'],[6,8,'Заряд на исходе','Так в новый год лучше не входить. Начните с отдыха и одного закрытого хвоста.']]},
+ poteri:{title:'Где вы теряете ресурс',qs:[
+   ['После каких дней вы самый уставший?',['После встреч и разговоров','После сложных решений','После гонки и спешки','После чужих оценок и конфликтов']],
+   ['Что чаще всего сбивает ваши планы?',['Просьбы и проблемы других','Сомнения: «а правильно ли»','Нехватка времени','Чьё-то давление или зависть']],
+   ['Что вам хочется сделать в первую очередь?',['Побыть одному','Чтобы кто-то принял решение за меня','Остановиться и выспаться','Закрыться от всех']]],
+  res:'max', labels:['Ресурс уходит в людей','Ресурс уходит в решения','Ресурс уходит в спешку','Ресурс уходит в чужое влияние'],
+  texts:['Вы отдаёте больше, чем получаете. В январе начните с того, кого вы перестанете спасать.','Вы держите в голове слишком много выборов. Отдайте часть решений тем, кому доверяете.','Вы бежите быстрее, чем восстанавливаетесь. Цели на 2027 год — с запасом по времени.','На вас давят чужие ожидания и эмоции. Это то, с чем я работаю чаще всего: защита и опора.']},
+ gotov:{title:'Готовы ли вы к 2027',qs:[
+   ['У вас есть цель на 2027 год, записанная словами?',['Да, и срок к ней','Есть, но в голове','Пока нет']],
+   ['Вы знаете, что первым сделаете в январе?',['Да, уже в календаре','Примерно','Нет']],
+   ['Ваш ресурс сейчас, по ощущениям?',['7–10 из 10','4–6 из 10','1–3 из 10']],
+   ['Есть ли рядом человек, который усиливает вас, а не забирает силы?',['Да','Не уверен','Нет']]],
+  res:[[0,2,'Готовы','Вы входите в год с целью и в ресурсе. Берегите это состояние в праздники.'],[3,5,'Почти готовы','Цель есть, но ресурса или ясности не хватает. Это можно поправить до 11 января.'],[6,8,'Пока не готовы','Не ругайте себя: так выходит у многих. Начните с состояния, цели подтянутся.']]}
+};
+const START = new Date(2026,11,10), END = 31;
+const DM = 'https://ig.me/m/lera_levano', TG = 'https://t.me/leralevano';
+const q = new URLSearchParams(location.search);
+const preview = q.has('preview');
+function todayDay(){ // по Москве
+  const now = new Date(Date.now() + (new Date().getTimezoneOffset()+180)*60000);
+  if (now.getFullYear()<2026 || (now.getFullYear()===2026 && now.getMonth()<11)) return 0;
+  if (now.getFullYear()>2026) return 99;
+  return now.getDate();
+}
+const T = preview ? 31 : todayDay();
+let done = {}; try { done = JSON.parse(localStorage.getItem('lera_adv_done')||'{}'); } catch(e){}
+const save = () => { try { localStorage.setItem('lera_adv_done', JSON.stringify(done)); } catch(e){} };
+const note = (d,v) => { try { if(v===undefined) return localStorage.getItem('lera_adv_note_'+d)||''; localStorage.setItem('lera_adv_note_'+d,v); } catch(e){ return ''; } };
+
+const grid = document.getElementById('grid');
+const firstDow = (new Date(2026,11,1).getDay()+6)%7; // пн=0
+for (let i=0;i<firstDow;i++) grid.insertAdjacentHTML('beforeend','<div class="day empty" aria-hidden="true"></div>');
+for (let d=1; d<=31; d++){
+  const b = document.createElement('button'); b.type='button'; b.className='day'; b.dataset.d=d;
+  if (d<10){ b.classList.add('empty'); b.innerHTML=`<span style="opacity:.25">${d}</span>`; b.tabIndex=-1; grid.appendChild(b); continue; }
+  const w = W[d];
+  b.innerHTML = d + (w.test?'<small>тест</small>':'');
+  if (w.test) b.classList.add('test');
+  if (d===T) b.classList.add('today');
+  if (done[d]) b.classList.add('done');
+  b.disabled = d > T;
+  b.setAttribute('aria-label', d>T ? `${d} декабря, откроется в свой день` : `${d} декабря: ${w.t}`);
+  b.onclick = () => openDay(d);
+  grid.appendChild(b);
+}
+function refresh(){
+  const n = Object.keys(done).length;
+  document.getElementById('cnt').textContent = `${n} из 22`;
+  document.getElementById('bar').style.width = (n/22*100)+'%';
+  const st = document.getElementById('status');
+  if (preview) st.textContent = 'Режим просмотра: открыты все окна.';
+  else if (T<10) st.textContent = 'Первое окно откроется 10 декабря. Сохраните эту страницу.';
+  else if (T<=31) st.textContent = `Сегодня открыто окно ${T} декабря.`;
+  else st.textContent = 'Все окна открыты. Возвращайтесь к своим записям.';
+  document.querySelectorAll('.day[data-d]').forEach(b=>b.classList.toggle('done', !!done[b.dataset.d]));
+}
+const dlg = document.getElementById('dlg'), win = document.getElementById('win');
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function ctaHtml(strong){
+  return strong ? `<div class="cta">Напишите мне в личные сообщения — отвечу сама.<div class="acts"><a class="btn" href="${DM}" target="_blank" rel="noopener">Написать Лере</a><a class="btn ghost" href="${TG}" target="_blank" rel="noopener">Канал в Telegram</a></div></div>`
+    : `<div class="cta">Каждый день в моём канале <a href="${TG}" target="_blank" rel="noopener">«Энергия для Лидеров»</a> — продолжение этой мысли.</div>`;
+}
+function openDay(d){
+  const w = W[d];
+  let h = `<button class="close" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button><div class="frame"></div><div class="no">${d} декабря${w.test?' · контрольная точка':''}</div>`;
+  if (w.test){
+    const t = TESTS[w.test];
+    h += `<h3 id="wt">${t.title}</h3><form id="tf">` + t.qs.map((qq,i)=>`<div class="q"><p>${i+1}. ${qq[0]}</p>`+qq[1].map((o,k)=>`<label><input type="radio" name="q${i}" value="${k}" required> ${o}</label>`).join('')+`</div>`).join('') +
+      `<div class="acts"><button class="btn" type="submit">Узнать результат</button></div></form><div id="tres"></div>` + ctaHtml(true);
+  } else {
+    const nt = note(d);
+    h += `<h3 id="wt">${w.t}</h3><p class="thought">${w.th}</p><p class="src">— Лера Левано</p>
+      <div class="task"><b>Действие на две минуты</b><p>${w.task}</p></div>
+      <textarea id="nt" placeholder="Ваша запись. Она остаётся только на этом устройстве.">${esc(nt)}</textarea>
+      <div class="acts"><button class="btn" type="button" id="mk">${done[d]?'Отмечено ✓':'Сделано'}</button></div>` + ctaHtml(!!w.cta);
+  }
+  win.innerHTML = h; dlg.showModal();
+  const nt = document.getElementById('nt'); if (nt) nt.oninput = () => note(d, nt.value);
+  const mk = document.getElementById('mk'); if (mk) mk.onclick = () => { done[d]=1; save(); refresh(); mk.textContent='Отмечено ✓'; };
+  const tf = document.getElementById('tf');
+  if (tf) tf.onsubmit = e => {
+    e.preventDefault();
+    const t = TESTS[w.test], ans = t.qs.map((_,i)=>+new FormData(tf).get('q'+i));
+    let title, text;
+    if (t.res==='max'){ const c=[0,0,0,0]; ans.forEach(a=>c[a]++); const m=c.indexOf(Math.max(...c)); title=t.labels[m]; text=t.texts[m]; }
+    else { const s=ans.reduce((a,b)=>a+b,0); const r=t.res.find(r=>s>=r[0]&&s<=r[1])||t.res[t.res.length-1]; title=r[2]; text=r[3]; }
+    document.getElementById('tres').innerHTML = `<div class="res"><h4>${title}</h4><p>${text}</p></div>`;
+    done[d]=1; save(); refresh();
+  };
+}
+dlg.addEventListener('click', e => { if (e.target===dlg) dlg.close(); });
+refresh();
+if (q.get('d') && (preview || +q.get('d')<=T)) openDay(+q.get('d'));
+
+// ---------------------------------------------------------- снег
+const cv = document.getElementById('snow'), cx = cv.getContext('2d');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let fl=[]; const N = Math.min(120, Math.round(innerWidth/10));
+  const rs=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}; rs(); addEventListener('resize',rs);
+  for(let i=0;i<N;i++) fl.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.8+.4,s:Math.random()*.5+.2,w:Math.random()*Math.PI*2,a:Math.random()*.6+.3});
+  (function tick(){ cx.clearRect(0,0,innerWidth,innerHeight);
+    for(const f of fl){ f.y+=f.s; f.w+=.01; f.x+=Math.sin(f.w)*.3; if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth;}
+      cx.beginPath(); cx.arc(f.x,f.y,f.r,0,7); cx.fillStyle=`rgba(255,250,240,${f.a})`; cx.fill(); }
+    requestAnimationFrame(tick); })();
+}
+})();
+</script>
